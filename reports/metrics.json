@@ -1,0 +1,28 @@
+{
+  "best_model": "hist_gradient_boosting",
+  "registered_model": "bike-sharing-demand",
+  "production_version": "2",
+  "models": [
+    {
+      "name": "random_forest",
+      "run_id": "4d5d3680f06141559f0161d7fd0506f6",
+      "mae": 45.9468260001949,
+      "rmse": 71.1833008347494,
+      "r2": 0.895768528699066
+    },
+    {
+      "name": "extra_trees",
+      "run_id": "c3efe5d5efcf40b18590352977d6605e",
+      "mae": 46.344811830442765,
+      "rmse": 72.37018370795593,
+      "r2": 0.8922637207559118
+    },
+    {
+      "name": "hist_gradient_boosting",
+      "run_id": "2b36bfc9e7bc409d830cfb5f871af92b",
+      "mae": 41.32011422603358,
+      "rmse": 63.648812629400666,
+      "r2": 0.9166658067861679
+    }
+  ]
+}
