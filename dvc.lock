@@ -1,0 +1,98 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python -m bike_sharing.data prepare --input data/raw/bike_sharing.csv 
+      --output-dir data/processed --target count --test-fraction 0.2 --seed 42
+    deps:
+    - path: data/raw/bike_sharing.csv
+      hash: md5
+      md5: d50bd5a6f55131e72a7bedc334e2fce1
+      size: 1156736
+    - path: src/bike_sharing/data.py
+      hash: md5
+      md5: c8039667c465987c57f2cf65a5551208
+      size: 4073
+    - path: src/bike_sharing/features.py
+      hash: md5
+      md5: 24348330a79b43d63f0944a8cfbdcb2b
+      size: 2122
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.target: count
+        data.test_fraction: 0.2
+    outs:
+    - path: data/processed/feature_names.json
+      hash: md5
+      md5: 8387db82c7c4ad70981775f6c7ddc3de
+      size: 182
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8606d17bd06a2ce85df0b55f6c8c67f5
+      size: 174359
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 57d6e5b5022558fccbe491cd4102a0b6
+      size: 682817
+  train:
+    cmd: python -m bike_sharing.train --train data/processed/train.csv --test 
+      data/processed/test.csv --feature-names data/processed/feature_names.json 
+      --model-output models/production/model.joblib --metrics-output 
+      reports/metrics.json --experiment bike-sharing-demand --registered-model 
+      bike-sharing-demand --seed 42
+    deps:
+    - path: data/processed/feature_names.json
+      hash: md5
+      md5: 8387db82c7c4ad70981775f6c7ddc3de
+      size: 182
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8606d17bd06a2ce85df0b55f6c8c67f5
+      size: 174359
+    - path: data/processed/train.csv
+      hash: md5
+      md5: 57d6e5b5022558fccbe491cd4102a0b6
+      size: 682817
+    - path: src/bike_sharing/features.py
+      hash: md5
+      md5: 24348330a79b43d63f0944a8cfbdcb2b
+      size: 2122
+    - path: src/bike_sharing/train.py
+      hash: md5
+      md5: b26f1000a80d18a36e33e516d6474b20
+      size: 5071
+    params:
+      params.yaml:
+        training.experiment_name: bike-sharing-demand
+        training.random_state: 42
+        training.registered_model_name: bike-sharing-demand
+    outs:
+    - path: models/production/model.joblib
+      hash: md5
+      md5: 12e24b710f2cfd28cd0635a9db98b4a4
+      size: 552145
+    - path: reports/metrics.json
+      hash: md5
+      md5: d2fb232f1325b423975965def83e7f1b
+      size: 745
+  drift:
+    cmd: python -m bike_sharing.drift --reference data/processed/test.csv 
+      --output reports/drift_report.html
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 8606d17bd06a2ce85df0b55f6c8c67f5
+      size: 174359
+    - path: src/bike_sharing/drift.py
+      hash: md5
+      md5: 46fac8e665e335e9c522349203a1d780
+      size: 1602
+    - path: src/bike_sharing/features.py
+      hash: md5
+      md5: 24348330a79b43d63f0944a8cfbdcb2b
+      size: 2122
+    outs:
+    - path: reports/drift_report.html
+      hash: md5
+      md5: 0e78e21f67808d9310988ce52abd6551
+      size: 4218826

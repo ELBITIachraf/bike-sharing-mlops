@@ -1,0 +1,9 @@
+data:
+  openml_name: Bike-Sharing-Demand
+  target: count
+  test_fraction: 0.2
+  random_state: 42
+training:
+  experiment_name: bike-sharing-demand
+  registered_model_name: bike-sharing-demand
+  random_state: 42

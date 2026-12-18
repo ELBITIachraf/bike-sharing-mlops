@@ -1,0 +1,40 @@
+stages:
+  prepare:
+    cmd: python -m bike_sharing.data prepare --input data/raw/bike_sharing.csv --output-dir data/processed --target ${data.target} --test-fraction ${data.test_fraction} --seed ${data.random_state}
+    deps:
+      - data/raw/bike_sharing.csv
+      - src/bike_sharing/data.py
+      - src/bike_sharing/features.py
+    params:
+      - data.target
+      - data.test_fraction
+      - data.random_state
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/feature_names.json
+  train:
+    cmd: python -m bike_sharing.train --train data/processed/train.csv --test data/processed/test.csv --feature-names data/processed/feature_names.json --model-output models/production/model.joblib --metrics-output reports/metrics.json --experiment ${training.experiment_name} --registered-model ${training.registered_model_name} --seed ${training.random_state}
+    deps:
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - data/processed/feature_names.json
+      - src/bike_sharing/train.py
+      - src/bike_sharing/features.py
+    params:
+      - training.experiment_name
+      - training.registered_model_name
+      - training.random_state
+    outs:
+      - models/production/model.joblib
+    metrics:
+      - reports/metrics.json:
+          cache: false
+  drift:
+    cmd: python -m bike_sharing.drift --reference data/processed/test.csv --output reports/drift_report.html
+    deps:
+      - data/processed/test.csv
+      - src/bike_sharing/drift.py
+      - src/bike_sharing/features.py
+    outs:
+      - reports/drift_report.html
