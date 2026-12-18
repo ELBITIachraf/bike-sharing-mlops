@@ -62,6 +62,10 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw 'Failed to create a consistent MLflow database snapshot.'
     }
+    & python (Join-Path $ProjectRoot 'scripts/portable_mlflow.py') --relativize $snapshotPath
+    if ($LASTEXITCODE -ne 0) {
+        throw 'Failed to make MLflow artifact locations relative.'
+    }
 
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem

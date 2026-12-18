@@ -22,4 +22,5 @@ reports/*
 !reports/metrics.json
 !reports/.gitkeep
 *.zip
+*.pptx
 *.egg-info/
