@@ -1,9 +1,19 @@
 services:
   api:
     build: .
+    image: bike-sharing-mlops-api
     ports:
       - "8000:8000"
     environment:
       MODEL_PATH: /app/models/production/model.joblib
       DRIFT_REPORT_PATH: /app/reports/drift_report.html
+    restart: unless-stopped
+  mlflow:
+    build: .
+    image: bike-sharing-mlops-api
+    command: ["python", "/delivery/scripts/portable_mlflow.py"]
+    ports:
+      - "127.0.0.1:${MLFLOW_PORT:-5000}:5000"
+    volumes:
+      - .:/delivery:ro
     restart: unless-stopped

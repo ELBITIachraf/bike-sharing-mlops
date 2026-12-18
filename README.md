@@ -55,11 +55,20 @@ Le pipeline DVC exécute successivement la préparation des données, l'entraîn
 
 ## MLflow
 
+Avec Docker, l'interface MLflow est lancée en même temps que l'API :
+
 ```powershell
-py -m mlflow server --backend-store-uri sqlite:///mlflow.db --host 127.0.0.1 --port 5000
+docker compose up --build -d
 ```
 
-Ouvrir `http://127.0.0.1:5000` pour comparer les runs de l'expérience `bike-sharing-demand` et vérifier le modèle enregistré en Production.
+Ouvrir `http://127.0.0.1:5000` pour comparer les runs de l'expérience `bike-sharing-demand` et vérifier le modèle enregistré en Production. Le service utilise une copie temporaire de `mlflow.db` et les artefacts du dossier `mlruns` ; il ne modifie pas les données MLflow livrées. Si le port 5000 est déjà occupé, choisir un autre port :
+
+```powershell
+$env:MLFLOW_PORT = '5001'
+docker compose up --build -d
+```
+
+L'interface sera alors accessible sur `http://127.0.0.1:5001`.
 
 ## Rapport Evidently
 
@@ -97,7 +106,7 @@ docker compose ps
 Invoke-RestMethod http://127.0.0.1:8000/health
 ```
 
-Le Dockerfile utilise `python:3.12-slim`, copie l'application et le modèle, puis démarre Uvicorn sur le port 8000.
+Le Dockerfile utilise `python:3.12-slim`, installe l'application et entraîne le modèle dans l'image, puis démarre Uvicorn sur le port 8000. Le service MLflow distinct affiche les expériences fournies dans `mlflow.db` et `mlruns`.
 
 ## Tests
 
