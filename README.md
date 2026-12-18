@@ -2,6 +2,41 @@
 
 Projet de prédiction du nombre de locations de vélos à Washington DC à partir du jeu Bike Sharing Demand.
 
+Dépôt GitHub : https://github.com/ELBITIachraf/bike-sharing-mlops
+
+Réalisé par le groupe 5 : Hayat AKBI, Ayoub EL MANSOURI, Zelin DUAN et Achraf ELBITI.
+
+## Vérification rapide
+
+Après extraction du ZIP, ouvrir un terminal dans le dossier du projet.
+
+1. Git : historique et dépôt propre
+
+   ```powershell
+   git log --oneline
+   git status
+   ```
+
+2. DVC : pipeline reproductible (nécessite l'installation décrite plus bas)
+
+   ```powershell
+   dvc status
+   dvc dag
+   dvc repro -f
+   ```
+
+   `dvc repro -f` relance la préparation, l'entraînement et le rapport de dérive, et ajoute de nouveaux runs dans MLflow.
+
+3. Docker : lancement de l'API et de MLflow
+
+   ```powershell
+   docker compose up --build -d
+   ```
+
+4. MLflow : `http://127.0.0.1:5000`, expérience `bike-sharing-demand`, puis **Models** > `bike-sharing-demand` : la version 2 porte l'alias `Production`.
+5. API FastAPI : `http://127.0.0.1:8000/docs`, `/health` renvoie 200 et `/predict` une prédiction numérique.
+6. Evidently : `http://127.0.0.1:8000/drift-report` affiche la dérive simulée sur `temp`.
+
 ## Résultats
 
 Le pipeline compare trois modèles de régression : Random Forest, Extra Trees et HistGradientBoosting.
@@ -119,7 +154,7 @@ py -m pytest -q
 Après avoir vérifié que Git est propre et que DVC est à jour :
 
 ```powershell
-./scripts/package.ps1 -Team X
+./scripts/package.ps1 -Team 5
 ```
 
 Le ZIP sera nommé `201126_MLO_team_5.zip`.

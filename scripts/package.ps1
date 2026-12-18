@@ -53,7 +53,7 @@ try {
         '.git', '.dvc', '.dvcignore', '.gitignore', '.python-version', 'dvc.yaml', 'dvc.lock', 'params.yaml',
         'pyproject.toml', 'README.md', 'Dockerfile', 'docker-compose.yml',
         'src/bike_sharing', 'tests', 'scripts/package.ps1', 'scripts/portable_mlflow.py',
-        'data', 'models', 'reports', 'mlruns', 'mlartifacts'
+        'data', 'models', 'reports/metrics.json', 'reports/drift_report.html', 'mlruns', 'mlartifacts'
     ) | Where-Object { Test-Path $_ }
     $snapshotDir = Join-Path ([System.IO.Path]::GetTempPath()) ("bike-sharing-mlflow-" + [guid]::NewGuid())
     New-Item -ItemType Directory -Path $snapshotDir | Out-Null

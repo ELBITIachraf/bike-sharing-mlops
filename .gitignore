@@ -22,8 +22,4 @@ reports/*
 !reports/metrics.json
 !reports/.gitkeep
 *.zip
-*.pptx
-~$*.pptx
-scripts/generate_presentation.py
-scripts/generate_human_presentation.py
 *.egg-info/
