@@ -1,0 +1,9 @@
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/models/production/model.joblib
+      DRIFT_REPORT_PATH: /app/reports/drift_report.html
+    restart: unless-stopped
